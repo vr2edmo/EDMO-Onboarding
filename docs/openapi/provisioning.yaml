@@ -1,0 +1,99 @@
+openapi: 3.1.0
+info:
+  title: EDMO Admin Console · Provisioning API (implemented by the product)
+  version: '1.0'
+  description: |
+    The console provisions the users of a **standalone** product: when a Client Admin adds,
+    edits or deactivates a registrar or processor on the console's Team screen, the console
+    calls the product's provisioning endpoint. The product implements these two operations at
+    the `provisioningUrl` configured in the console's product catalog (SCIM-like, reduced to
+    what the console needs).
+
+    Every request is signed: `X-EDMO-Signature: sha256=<hex>` is the HMAC-SHA256 of the raw
+    body with the product's webhook secret. Verify it over the exact bytes before acting.
+    Users of a CRM-embedded product are never provisioned; they are managed in the CRM.
+servers:
+  - url: '{provisioningUrl}'
+    variables:
+      provisioningUrl:
+        default: http://localhost:4100/provisioning/tce
+paths:
+  /users:
+    post:
+      summary: Create a product user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUser'
+      responses:
+        '201':
+          description: Created. The product's own id for the user is returned and stored by the console.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id:
+                    type: string
+                    example: tce-u-0001
+        '401':
+          description: Bad signature
+  /users/{id}:
+    patch:
+      summary: Update a product user (name, roles, or status)
+      description: 'Deactivation is a PATCH with `status: deactivated`; reactivation sets it back to `active`.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The id the product returned at creation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUser'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+        '401':
+          description: Bad signature
+        '404':
+          description: Unknown user
+components:
+  schemas:
+    ProductUser:
+      type: object
+      required: [consoleUserId, institutionId, email, name, roles, status]
+      properties:
+        consoleUserId:
+          type: string
+          description: The console's id for the record; stable across updates.
+        institutionId:
+          type: string
+          pattern: '^[a-f0-9]{24}$'
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+            enum: [registrar, processor]
+        status:
+          type: string
+          enum: [active, deactivated]

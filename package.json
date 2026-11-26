@@ -1,0 +1,54 @@
+{
+  "name": "tce-catalog-onboarding",
+  "private": true,
+  "version": "0.1.0",
+  "description": "EDMO TCE Catalog Onboarding Tool: AI extraction plus human verification of university catalogs for transfer credit evaluation.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "predev": "node scripts/ensure-env.mjs && npm run build -w shared",
+    "dev": "concurrently -k --names shared,api,worker,stub,client -c cyan,green,magenta,yellow,blue \"npm run dev -w shared\" \"npm run dev:api -w server\" \"npm run dev:worker -w server\" \"npm run dev:stub -w server\" \"npm run dev -w client\"",
+    "dev:api": "npm run build -w shared && npm run dev:api -w server",
+    "dev:worker": "npm run build -w shared && npm run dev:worker -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start:api": "npm run start:api -w server",
+    "start:worker": "npm run start:worker -w server",
+    "seed": "node scripts/ensure-env.mjs && npm run build -w shared && npm run seed -w server",
+    "pretest": "npm run build -w shared",
+    "test": "npm run test -w server",
+    "typecheck": "npm run build -w shared && npm run typecheck -w server && npm run typecheck -w client",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "migrate": "node scripts/ensure-env.mjs && npm run build -w shared && npm run migrate -w server",
+    "dev:stub": "npm run build -w shared && npm run dev:stub -w server",
+    "start:stub": "npm run start:stub -w server",
+    "seed:demo": "node scripts/ensure-env.mjs && npm run build -w shared && npm run seed:demo -w server",
+    "sftp:dev": "npm run build -w shared && npm run sftp:dev -w server",
+    "demo:reset": "node scripts/ensure-env.mjs && npm run build -w shared && npm run demo:reset -w server",
+    "demo:usage": "node scripts/ensure-env.mjs && npm run build -w shared && npm run demo:usage -w server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.73.0"
+  },
+  "overrides": {
+    "mongodb": "~7.8.0"
+  }
+}

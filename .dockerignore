@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+storage
+sftp-data
+coverage
+.env
+.env.*
+*.log
+.git
+.claude
+docs
+README.md
+docker-compose.yml

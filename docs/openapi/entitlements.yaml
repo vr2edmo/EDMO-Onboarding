@@ -1,0 +1,182 @@
+openapi: 3.1.0
+info:
+  title: EDMO Admin Console · Entitlements API
+  version: '1.0'
+  description: |
+    What a product reads from the console: which institutions have the product, whether it is
+    on, the deployment mode and the enabled sub-features. Authenticate with a product API key
+    (Super Admins create them on the Product catalog screen). A key sees one product only.
+
+    The console also pushes `entitlement.changed` to the product's webhook URL whenever an
+    institution's entitlement changes; see the Webhooks section.
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local development
+security:
+  - productApiKey: []
+paths:
+  /entitlements:
+    get:
+      summary: Every institution that has, or had, the product
+      description: 'Returns active, paused and ended subscriptions; a product should process only those with `active` true.'
+      responses:
+        '200':
+          description: The product's entitlements
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [product, items]
+                properties:
+                  product:
+                    type: string
+                    description: The product key the API key belongs to.
+                    example: tce
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Entitlement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /entitlements/{institutionId}:
+    get:
+      summary: One institution's entitlement to the product
+      parameters:
+        - name: institutionId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-f0-9]{24}$'
+      responses:
+        '200':
+          description: The entitlement
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [product, item]
+                properties:
+                  product:
+                    type: string
+                  item:
+                    $ref: '#/components/schemas/Entitlement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: The institution has no subscription to this product
+components:
+  securitySchemes:
+    productApiKey:
+      type: http
+      scheme: bearer
+      description: 'Authorization: Bearer edmo_<productKey>_<secret>'
+  responses:
+    Unauthorized:
+      description: Missing, unknown or revoked API key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Entitlement:
+      type: object
+      required:
+        [
+          institutionId,
+          institutionName,
+          productKey,
+          status,
+          active,
+          deploymentMode,
+          crmName,
+          enabledSubFeatures,
+          contractLine,
+          changedAt,
+        ]
+      properties:
+        institutionId:
+          type: string
+          example: 6aff23145a07dd6b2f810249
+        institutionName:
+          type: string
+          example: Demo State University
+        productKey:
+          type: string
+          example: tce
+        status:
+          type: string
+          enum: [active, paused, ended]
+          description: '`paused` is the client turning it off within the contract; `ended` means the contract line ended or was removed.'
+        active:
+          type: boolean
+          description: True only when `status` is `active`. Process nothing for an institution unless this is true.
+        deploymentMode:
+          type: [string, 'null']
+          enum: [crm_embedded, standalone, null]
+        crmName:
+          type: [string, 'null']
+          example: Slate
+        enabledSubFeatures:
+          type: array
+          items:
+            type: string
+          example: [program_recommendations]
+        contractLine:
+          type: [object, 'null']
+          description: Volume and term only. Rates never leave the console.
+          properties:
+            billableUnit:
+              type: string
+              example: transcript
+            contractedVolume:
+              type: integer
+              example: 5000
+            startDate:
+              type: string
+              format: date
+            endDate:
+              type: string
+              format: date
+        changedAt:
+          type: [string, 'null']
+          format: date-time
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: api_key_invalid
+            message:
+              type: string
+webhooks:
+  entitlementChanged:
+    post:
+      summary: entitlement.changed
+      description: |
+        Sent to the product's webhook URL after every change to an institution's entitlement
+        (a toggle, a deployment-mode or sub-feature change, or a contract amendment).
+        Headers: `X-EDMO-Event: entitlement.changed` and `X-EDMO-Signature: sha256=<hex>`,
+        the HMAC-SHA256 of the raw request body with the product's webhook secret.
+        Reply with any 2xx; the console records the attempt either way and does not retry.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, sentAt, data]
+              properties:
+                event:
+                  type: string
+                  const: entitlement.changed
+                sentAt:
+                  type: string
+                  format: date-time
+                data:
+                  $ref: '#/components/schemas/Entitlement'
+      responses:
+        '2xx':
+          description: Received

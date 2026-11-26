@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tce-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "stub-product",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:stub", "-w", "server"],
+      "port": 4100
+    },
+    {
+      "name": "sftp-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "sftp:dev", "-w", "server"],
+      "port": 2222
+    }
+  ]
+}

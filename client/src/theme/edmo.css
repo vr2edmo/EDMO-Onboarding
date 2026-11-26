@@ -1,0 +1,374 @@
+/*
+ * EDMO theme for Tailwind v4.
+ *
+ * Every visual token the app uses lives in this file, taken from the Figma file
+ * "EDMO Design System Core" (key AJlZDvkI7Dp1sdNAoWjoLb): pages Tokens / Colors & Elevation,
+ * Typography & Hierarchy, and Spacing, Grid & Radii. The Figma name is noted next to each
+ * token. Change the look here and nowhere else.
+ *
+ * Tailwind's default colors, radii, shadows and type scale are cleared so that only
+ * EDMO values exist as utilities (e.g. `bg-brand`, `text-ink-secondary`, `rounded-lg`).
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* ------------------------------------------------------------------ Fonts */
+  /* Sora: headings and figures. Inter: everything a user reads or clicks. Plex Mono: machine values. */
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora Variable', 'Sora', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ----------------------------------------------- Tier 1: primitive ramps */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-violet-25: #fcf9ff;
+  --color-violet-50: #f6f1fa;
+  --color-violet-100: #ede4f4;
+  --color-violet-200: #d7c3e6;
+  --color-violet-300: #bfa1d8;
+  --color-violet-400: #9d73c5;
+  --color-violet-500: #7a45a5;
+  --color-violet-600: #5b2b74;
+  --color-violet-700: #4a225f;
+  --color-violet-800: #3a1a4a;
+  --color-violet-900: #261033;
+  --color-violet-925: #1e0c29;
+  --color-violet-950: #120818;
+
+  --color-teal-50: #e8f8fa;
+  --color-teal-100: #cff0f4;
+  --color-teal-200: #90e4ed;
+  --color-teal-300: #63ccd7;
+  --color-teal-400: #35bccd;
+  --color-teal-500: #19b6c9;
+  --color-teal-600: #0f8c9b;
+  --color-teal-700: #0c6c78;
+  --color-teal-800: #095059;
+  --color-teal-900: #06353b;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8f9fb;
+  --color-neutral-100: #f1f3f7;
+  --color-neutral-200: #e6eaf2;
+  --color-neutral-300: #d0d5dd;
+  --color-neutral-350: #b3bac6;
+  --color-neutral-400: #98a2b3;
+  --color-neutral-500: #667085;
+  --color-neutral-600: #424e61;
+  --color-neutral-700: #344054;
+  --color-neutral-800: #1d2939;
+  --color-neutral-900: #101828;
+
+  --color-green-50: #eaf7ef;
+  --color-green-100: #d5f0df;
+  --color-green-200: #aee2bf;
+  --color-green-300: #7fd09b;
+  --color-green-400: #55c27b;
+  --color-green-500: #32b261;
+  --color-green-600: #27954f;
+  --color-green-700: #1e7a41;
+  --color-green-800: #175f32;
+  --color-green-900: #0f4022;
+
+  --color-amber-50: #fff6e6;
+  --color-amber-100: #ffe8bf;
+  --color-amber-200: #ffd48a;
+  --color-amber-300: #ffbd4d;
+  --color-amber-400: #ffa61f;
+  --color-amber-500: #ef9907;
+  --color-amber-600: #c67f06;
+  --color-amber-700: #9d6505;
+  --color-amber-800: #734903;
+  --color-amber-900: #4d3102;
+
+  --color-red-50: #fdecec;
+  --color-red-100: #fad3d3;
+  --color-red-200: #f5a8a8;
+  --color-red-300: #ef7c7c;
+  --color-red-400: #ea5d5d;
+  --color-red-500: #e04646;
+  --color-red-600: #bc3a3a;
+  --color-red-700: #972e2e;
+  --color-red-800: #712222;
+  --color-red-900: #4a1616;
+
+  --color-blue-50: #eef4ff;
+  --color-blue-100: #dce8fe;
+  --color-blue-200: #b8d1fd;
+  --color-blue-300: #8fb4fb;
+  --color-blue-400: #6b9ef7;
+  --color-blue-500: #4d8df5;
+  --color-blue-600: #3d73cc;
+  --color-blue-700: #2f5aa3;
+  --color-blue-800: #22417a;
+  --color-blue-900: #162a52;
+
+  /* --------------------------------------------- Tier 2: semantic aliases */
+  /* Text (Figma: text/*) */
+  --color-ink: var(--color-neutral-900); /* text/primary      16.1:1 */
+  --color-ink-secondary: var(--color-neutral-600); /* text/secondary */
+  --color-ink-tertiary: var(--color-neutral-500); /* text/tertiary     5.0:1 */
+  --color-ink-placeholder: var(--color-neutral-500); /* text/placeholder */
+  --color-ink-disabled: var(--color-neutral-350); /* text/disabled */
+  --color-ink-inverse: var(--color-neutral-0); /* text/inverse */
+  --color-ink-brand: var(--color-violet-600); /* text/brand        9.8:1 */
+  --color-ink-on-brand: var(--color-neutral-0); /* text/on-brand */
+
+  /* Backgrounds (Figma: bg/*) */
+  --color-page: var(--color-neutral-50); /* bg/page */
+  --color-surface: var(--color-neutral-0); /* bg/surface */
+  --color-subtle: var(--color-neutral-100); /* bg/subtle */
+  --color-inverse: var(--color-neutral-900); /* bg/inverse */
+  --color-brand-soft: var(--color-violet-50); /* bg/brand-soft: selected rows, callouts */
+  --color-brand: var(--color-violet-600); /* bg/brand-solid: pair only with ink-on-brand */
+
+  /* Borders (Figma: border/*) */
+  --color-line-subtle: var(
+    --color-neutral-100
+  ); /* border/subtle: hairline between dense table rows */
+  --color-line: var(--color-neutral-200); /* border/default: cards, inputs, dividers */
+  --color-line-strong: var(--color-neutral-300); /* border/strong: hovered inputs, active wells */
+  --color-line-focus: var(--color-violet-600); /* border/focus: always with shadow-focus-ring */
+
+  /* Actions (Figma: action/*) rest / hover / active */
+  --color-primary: var(--color-violet-600);
+  --color-primary-hover: var(--color-violet-700);
+  --color-primary-active: var(--color-violet-800);
+  --color-primary-fg: var(--color-neutral-0);
+
+  --color-secondary: var(--color-neutral-0);
+  --color-secondary-hover: var(--color-violet-50);
+  --color-secondary-active: var(--color-violet-100);
+  --color-secondary-fg: var(--color-violet-600);
+  --color-secondary-line: var(--color-neutral-300);
+
+  --color-ghost-hover: var(--color-neutral-100);
+  --color-ghost-active: var(--color-neutral-200);
+  --color-ghost-fg: var(--color-neutral-600);
+
+  --color-destructive: var(--color-red-600);
+  --color-destructive-hover: var(--color-red-700);
+  --color-destructive-active: var(--color-red-800);
+  --color-destructive-fg: var(--color-neutral-0);
+
+  --color-disabled: var(--color-neutral-100);
+  --color-disabled-fg: var(--color-neutral-350);
+  --color-disabled-line: var(--color-neutral-200);
+
+  /* Status (Figma: status/*) fg / bg / border / solid */
+  --color-success: var(--color-green-700);
+  --color-success-soft: var(--color-green-50);
+  --color-success-line: var(--color-green-200);
+  --color-success-solid: var(--color-green-600);
+
+  --color-warning: var(--color-amber-700);
+  --color-warning-soft: var(--color-amber-50);
+  --color-warning-line: var(--color-amber-200);
+  --color-warning-solid: var(--color-amber-500);
+
+  --color-error: var(--color-red-700);
+  --color-error-soft: var(--color-red-50);
+  --color-error-line: var(--color-red-200);
+  --color-error-solid: var(--color-red-600);
+
+  --color-info: var(--color-blue-700);
+  --color-info-soft: var(--color-blue-50);
+  --color-info-line: var(--color-blue-200);
+  --color-info-solid: var(--color-blue-600);
+
+  /* Data visualisation series (Figma: viz/series-*) */
+  --color-viz-1: var(--color-violet-600);
+  --color-viz-2: var(--color-teal-600);
+  --color-viz-3: var(--color-amber-500);
+  --color-viz-4: var(--color-blue-500);
+  --color-viz-5: var(--color-green-600);
+  --color-viz-6: var(--color-red-500);
+
+  /* ------------------------------------------------------------- Radii */
+  /* Figma: radius/* */
+  --radius-*: initial;
+  --radius-xs: 4px; /* chips, tags, inline badges */
+  --radius-sm: 6px; /* small buttons, checkboxes */
+  --radius-md: 8px; /* buttons, inputs, selects */
+  --radius-lg: 12px; /* cards, panels, table containers */
+  --radius-xl: 16px; /* modals, drawers */
+  --radius-2xl: 20px; /* hero surfaces, pills */
+  --radius-3xl: 24px; /* documentation card frames */
+  --radius-full: 999px;
+
+  /* --------------------------------------------------------- Elevation */
+  /* Figma: elevation/* effect styles. Depth means layering, never importance. */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 10px rgb(16 24 40 / 0.04), 0 1px 2px rgb(16 24 40 / 0.03);
+  --shadow-raised: 0 2px 6px rgb(16 24 40 / 0.06), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-overlay: 0 8px 24px rgb(16 24 40 / 0.12);
+  --shadow-modal: 0 16px 40px rgb(16 24 40 / 0.16);
+  --shadow-focus-ring: 0 0 0 4px rgb(91 43 116 / 0.24);
+
+  /* -------------------------------------------------------- Type scale */
+  /* Figma: the 23-style ramp. Sizes and line heights are pixels on the 8px baseline grid. */
+  --text-*: initial;
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-sm: 32px;
+  --text-display-sm--line-height: 40px;
+  --text-h1: 36px;
+  --text-h1--line-height: 44px;
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h4: 18px;
+  --text-h4--line-height: 26px;
+  --text-h5: 16px;
+  --text-h5--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 16px;
+  --text-kpi: 32px;
+  --text-kpi--line-height: 40px;
+  --text-metric: 28px;
+  --text-metric--line-height: 36px;
+  --text-mono: 12px;
+  --text-mono--line-height: 18px;
+
+  /* Spacing: Tailwind's 4px base already yields EDMO's base-8 ramp with the 2/4/6 optical steps
+     (p-0.5=2, p-1=4, p-1.5=6, p-2=8, p-3=12, p-4=16, p-5=20, p-6=24, p-8=32, p-10=40, p-12=48,
+     p-16=64, p-20=80, p-24=96). Off-ramp values are not on the scale on purpose. */
+
+  /* Layout */
+  --width-sidebar: 248px;
+  --container-page: 1440px;
+}
+
+/* Typography styles: family + size + line-height (+ weight for Sora styles) as one class,
+   so a heading is never set in Inter by accident. Weight on Body styles is a modifier. */
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg--line-height);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility type-display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  font-weight: 600;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 600;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  font-weight: 600;
+}
+@utility type-h5 {
+  font-family: var(--font-display);
+  font-size: var(--text-h5);
+  line-height: var(--text-h5--line-height);
+  font-weight: 600;
+}
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
+}
+@utility type-body-md {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md--line-height);
+}
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+}
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 500;
+}
+@utility type-overline {
+  font-family: var(--font-sans);
+  font-size: var(--text-overline);
+  line-height: var(--text-overline--line-height);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+@utility type-kpi {
+  font-family: var(--font-display);
+  font-size: var(--text-kpi);
+  line-height: var(--text-kpi--line-height);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-metric {
+  font-family: var(--font-display);
+  font-size: var(--text-metric);
+  line-height: var(--text-metric--line-height);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: var(--text-mono--line-height);
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    min-height: 100vh;
+  }
+  ::selection {
+    background-color: var(--color-violet-100);
+  }
+  /* Keyboard focus: 4px brand ring (elevation/focus-ring) paired with border/focus. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+    border-color: var(--color-line-focus);
+  }
+}

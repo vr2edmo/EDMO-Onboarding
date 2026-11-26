@@ -1,0 +1,42 @@
+# MongoDB, Mailpit (a local mail catcher) and a local SFTP server for development.
+#   docker compose up -d        start
+#   docker compose down         stop (data kept in the named volume)
+#   docker compose down -v      stop and delete data
+services:
+  mongo:
+    image: mongo:8
+    container_name: tce-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.runCommand({ ping: 1 }).ok']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Catches every email the console sends (usage alerts): SMTP on 1025, inbox at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: tce-mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+  # A local SFTP server for the real SFTP connector: user "edmo", password "edmo-sftp-dev",
+  # folders /transcripts and /rules under the user's home. Drop sample files into ./sftp-data.
+  sftp:
+    image: atmoz/sftp:alpine
+    container_name: tce-sftp
+    restart: unless-stopped
+    ports:
+      - '2222:22'
+    command: 'edmo:edmo-sftp-dev:1001::transcripts,rules'
+    volumes:
+      - ./sftp-data:/home/edmo
+
+volumes:
+  mongo-data:

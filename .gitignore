@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+storage/
+.env
+.env.*.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+# Local development data and per-machine Claude Code settings
+sftp-data/
+.claude/*
+!.claude/launch.json
